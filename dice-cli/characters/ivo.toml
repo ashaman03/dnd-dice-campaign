@@ -1,0 +1,190 @@
+# Ivo Thorn — Wizard 5 (Evocation)
+# Fictional sample character for the public demo. Numbers follow D&D 5e (2014).
+
+name = "Ivo Thorn"
+aliases = ["ivo"]
+class = "Wizard 5 (Evocation)"
+level = 5
+proficiency_bonus = 3
+ac = 15
+ac_notes = "Mage armor 13 plus Dexterity +2. Without it, AC would be 12."
+hp_max = 32
+initiative = 2
+spell_attack_bonus = 7
+spell_save_dc = 15
+spellcasting_ability = "int"
+source = "Rollslip sample party (fictional demo)"
+
+party_save_bonus = 0
+
+[abilities.str]
+score = 8
+mod = -1
+[abilities.dex]
+score = 14
+mod = 2
+[abilities.con]
+score = 14
+mod = 2
+[abilities.int]
+score = 18
+mod = 4
+[abilities.wis]
+score = 12
+mod = 1
+[abilities.cha]
+score = 10
+mod = 0
+
+[saving_throws]
+item_bonus = 0
+
+[saving_throws.str]
+bonus = -1
+proficient = false
+[saving_throws.dex]
+bonus = 2
+proficient = false
+[saving_throws.con]
+bonus = 2
+proficient = false
+[saving_throws.int]
+bonus = 7
+proficient = true
+[saving_throws.wis]
+bonus = 4
+proficient = true
+[saving_throws.cha]
+bonus = 0
+proficient = false
+
+[skills.athletics]
+bonus = -1
+proficient = false
+ability = "str"
+[skills.acrobatics]
+bonus = 2
+proficient = false
+ability = "dex"
+[skills.sleight_of_hand]
+bonus = 2
+proficient = false
+ability = "dex"
+[skills.stealth]
+bonus = 2
+proficient = false
+ability = "dex"
+[skills.arcana]
+bonus = 7
+proficient = true
+ability = "int"
+[skills.history]
+bonus = 7
+proficient = true
+ability = "int"
+[skills.investigation]
+bonus = 7
+proficient = true
+ability = "int"
+[skills.nature]
+bonus = 4
+proficient = false
+ability = "int"
+[skills.religion]
+bonus = 4
+proficient = false
+ability = "int"
+[skills.animal_handling]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.insight]
+bonus = 4
+proficient = true
+ability = "wis"
+[skills.medicine]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.perception]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.survival]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.deception]
+bonus = 0
+proficient = false
+ability = "cha"
+[skills.intimidation]
+bonus = 0
+proficient = false
+ability = "cha"
+[skills.performance]
+bonus = 0
+proficient = false
+ability = "cha"
+[skills.persuasion]
+bonus = 0
+proficient = false
+ability = "cha"
+
+# Default for ivo_attack is the Fire Bolt cantrip.
+[[weapons]]
+name = "Fire Bolt"
+aliases = ["firebolt", "fire bolt", "cantrip"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "2d10"
+damage_modifier = 0
+damage_type = "fire"
+range = "120 ft"
+notes = "Cantrip."
+
+[[weapons]]
+name = "Ray of Frost"
+aliases = ["ray", "frost"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "2d8"
+damage_modifier = 0
+damage_type = "cold"
+range = "60 ft"
+notes = "Cantrip. On a hit, the target's speed drops by 10 feet until the start of your next turn."
+
+[[weapons]]
+name = "Dagger"
+aliases = ["knife"]
+kind = "attack"
+attack_bonus = 5
+damage_dice = "1d4"
+damage_modifier = 2
+damage_type = "piercing"
+range = "melee or 20/60"
+notes = "Finesse, light, thrown (range 20/60). Uses Dexterity."
+
+[[weapons]]
+name = "Shatter"
+aliases = ["shatter"]
+kind = "save"
+save_ability = "con"
+save_dc = 15
+damage_dice = "3d8"
+damage_modifier = 0
+damage_type = "thunder"
+range = "60 ft"
+notes = "2nd-level spell. Creatures in a 10-foot-radius sphere make a Constitution save against DC 15."
+
+[[weapons]]
+name = "Burning Hands"
+aliases = ["burning hands"]
+kind = "save"
+save_ability = "dex"
+save_dc = 15
+damage_dice = "3d6"
+damage_modifier = 0
+damage_type = "fire"
+range = "15 ft cone"
+notes = "1st-level spell. Creatures in a 15-foot cone make a Dexterity save against DC 15."

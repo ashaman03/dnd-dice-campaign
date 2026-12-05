@@ -1,57 +1,61 @@
-# Rollslip
+# Dice for the table, built with Grok Bot
 
-A phone-friendly D&D 5e (2014) companion. Tap the sheet — an attack, save, skill, or spell — and the page rolls the right dice, explains the result in plain language, and gives you one line to paste to an AI dungeon master. The math stays outside the chat, which saves tokens.
+I wanted a phone next to the table that could roll from the character sheet and hand me one line for an AI dungeon master, so the chat would not spend tokens on the math. I built it with Grok Bot. I am a mechanical and HV engineer, not a professional developer. The people in here are fictional: a level 5 fighter, cleric, rogue, and wizard made up for this demo.
 
-This was built with Grok Bot by a mechanical engineer, not a professional developer. The four characters are fictional and live in this repo.
+**Try it live:** https://ashaman03.github.io/dnd-dice-campaign/
 
-![The sample party](docs/screenshots/party.png)
+## Rollslip, the phone companion
+
+Tap an attack, save, skill, or spell. The page rolls the right dice, explains the result in plain language, and gives you one line to copy. Hit points and gold stay on the device when you use the live site.
+
+![The sample party on a phone](docs/screenshots/party.png)
 
 ![A greatsword attack, explained, with one line to copy](docs/screenshots/oneliner.png)
 
-## Run it locally
-
-Python 3.10 or newer. No packages to install.
+Run it on your computer (Python 3.10 or newer, nothing to install):
 
 ```bash
 python3 server.py
 ```
 
-Open http://127.0.0.1:8787. No account and no access token.
+Open http://127.0.0.1:8787. No account. An access key stays off unless you set `DND_TOKEN`. **Reset sample** on the Party tab puts the demo back to the start.
 
-Hit points, gold, and the roll log are saved in `sample-campaign/` on that computer. **Reset sample** on the Party tab puts the demo back to the start.
-
-An access token is optional, and off unless you set one:
-
-```bash
-DND_TOKEN='a-long-random-string' python3 server.py
-```
-
-Then open `http://127.0.0.1:8787/?t=a-long-random-string`.
-
-### Static hosting
-
-The `static/` folder is a complete site. Dice, hit points, and gold run in the browser and stay on that phone.
+The live site is the `static/` folder. The same folder works on its own:
 
 ```bash
 python3 -m http.server 8080 -d static
 ```
 
-Host `static/` as the site root. `index.html` has to be at `/`.
-
-## Sample party
-
-Level 5, made up for this demo:
-
-| Character | Class | What the buttons show |
-| --- | --- | --- |
-| Bram Calder | Fighter (Champion) | Greatsword, Great Weapon Fighting, crits on a 19–20 |
-| Nessa Quill | Cleric (Life) | Warhammer, a few spells, Ring of Protection |
-| Cassian Reed | Rogue (Thief) | Rapier, sneak attack, Uncanny Dodge before damage lands |
-| Ivo Thorn | Wizard (Evocation) | Cantrips and a few spells, mage armor already in the AC |
-
-Nothing here is from a real table.
-
 ![Bram's sheet](docs/screenshots/sheet.png)
+
+## dice-cli, and the slot screen
+
+[dice-cli/](dice-cli/) is the same kind of roller as command-line programs: any die, then attacks, saves, and checks read from a plain-text sheet. `run.py` is the front door (`./run.py bram_attack`).
+
+[dice-cli/gui/](dice-cli/gui/) is a phone screen on top of those programs. Four slots keep a name and a sheet, and every roll goes through the same code as the command line.
+
+![The slot screen](dice-cli/docs/screenshots/gui-home.png)
+
+![Editing a slot](dice-cli/docs/screenshots/gui-edit-slot.png)
+
+![A critical hit, die by die](dice-cli/docs/screenshots/gui-attack-crit.png)
+
+```bash
+cd dice-cli
+./run.py bram_attack
+python3 gui/server.py          # http://127.0.0.1:8795
+```
+
+More pictures are in [dice-cli/docs/screenshots/](dice-cli/docs/screenshots/).
+
+## The sample party
+
+| Character | Class |
+| --- | --- |
+| Bram Calder | Fighter (Champion) |
+| Nessa Quill | Cleric (Life) |
+| Cassian Reed | Rogue (Thief) |
+| Ivo Thorn | Wizard (Evocation) |
 
 ## Tests
 
@@ -59,10 +63,10 @@ Nothing here is from a real table.
 python3 -m unittest discover -s tests -v
 node tests/test_static.mjs
 python3 tests/dry_run.py
+
+cd dice-cli
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s gui/tests -v
 ```
 
-Node is only used for the browser-engine check.
-
-## Notes
-
-One tap is one attack. Extra Attack is a second tap. Spell slots are shown and not counted down. Dungeons & Dragons is a trademark of Wizards of the Coast. This is an unofficial demo, written in original wording, and it is not published by Wizards.
+One tap is one attack. Spell slots on the phone companion are shown and not counted down. Dungeons & Dragons is a trademark of Wizards of the Coast. This is an unofficial demo, in original wording, and it is not published by Wizards.

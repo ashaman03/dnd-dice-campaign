@@ -12,8 +12,12 @@
   const headers = { "Content-Type": "application/json" };
   if (token) headers["X-Dnd-Token"] = token;
 
+  function pageUrl(path) {
+    return new URL(String(path || "").replace(/^\//, ""), document.baseURI);
+  }
+
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register(pageUrl("sw.js")).catch(() => {});
   }
 
   function esc(s) {
@@ -27,7 +31,7 @@
   }
 
   async function api(path, opts = {}) {
-    const url = new URL(path, location.origin);
+    const url = pageUrl(path);
     if (token) url.searchParams.set("t", token);
     const res = await fetch(url, {
       credentials: "same-origin",
@@ -561,7 +565,7 @@
   async function boot() {
     let remote = null;
     try {
-      const url = new URL("/api/state", location.origin);
+      const url = pageUrl("api/state");
       if (token) url.searchParams.set("t", token);
       const res = await fetch(url, { headers, cache: "no-store", credentials: "same-origin" });
       const text = await res.text();

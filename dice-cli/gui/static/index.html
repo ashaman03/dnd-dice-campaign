@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Dice</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#20242d;--line:#2c313c;--text:#e8eaf0;--mut:#9aa3b2;
+--acc:#6ea8fe;--acc2:#2b4a7d;--adv:#3fb950;--dis:#f85149;--crit:#f2c14e;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{padding:0 12px calc(var(--resh,190px) + 24px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--card2);border:1px solid var(--line);border-radius:var(--r);min-height:56px;padding:10px 12px;cursor:pointer;touch-action:manipulation;text-align:left}
+button:active{transform:scale(.98);background:#2a303c}
+button[disabled]{opacity:.4}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center}
+.seg{display:flex;flex:1;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;text-align:center;min-height:48px;background:var(--card);font-weight:600}
+.seg button.on[data-m=""]{background:var(--acc2)}
+.seg button.on[data-m="adv"]{background:var(--adv);color:#06210d}
+.seg button.on[data-m="dis"]{background:var(--dis);color:#2b0705}
+.chip{min-height:48px;border-radius:999px;padding:8px 14px;text-align:center;background:var(--card);white-space:nowrap}
+.chip.on{background:var(--acc2);border-color:var(--acc)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.top{padding-bottom:8px}
+.tabs button{min-height:54px;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 4px}
+.tabs button small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.tabs button.on{background:var(--acc2);border-color:var(--acc)}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn b{display:block;font-size:16px}
+.btn span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.atk{grid-column:1/-1}
+.sv{text-align:center}
+.sv b{font-size:15px}
+.skill{min-height:48px}
+.skill.prof{border-color:#4d6fa8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.sum{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.sum h2{margin:0}
+.edit label{display:block;color:var(--mut);font-size:13px;margin:8px 0 4px}
+.edit input,.edit select{width:100%;min-height:48px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.info{color:var(--mut);font-size:14px;margin:8px 2px 0}
+#res{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#12151bf2;backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#res .in{max-width:640px;margin:0 auto}
+#sumline{font-size:17px;font-weight:700;word-break:break-word}
+#res.crit{border-top:3px solid var(--crit)} #res.crit #sumline{color:var(--crit)}
+#res.fumble{border-top:3px solid var(--dis)} #res.fumble #sumline{color:#ff8b85}
+#res.err #sumline{color:#ff8b85}
+#bd{margin:6px 0 0;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);white-space:pre-wrap;max-height:15vh;overflow:auto}
+.cp{min-height:44px;min-width:92px;text-align:center;font-weight:700;background:var(--acc2);border-color:var(--acc)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.hist li span{flex:1;word-break:break-word}
+.hist li.crit span{color:var(--crit)}
+.hist li button{min-height:40px;padding:4px 10px}
+.t{color:var(--mut);font-size:12px}
+.pulse{animation:p .35s}
+@keyframes p{from{background:#2b4a7d}to{background:transparent}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row">
+    <div class="seg" id="modeSeg">
+      <button data-m="" class="on">Normal</button>
+      <button data-m="adv">Adv</button>
+      <button data-m="dis">Dis</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="row" style="margin-top:10px;flex-wrap:wrap">
+  <button class="chip on" id="aura">Party bonus: on</button>
+  <button class="chip" id="keep">Adv/Dis: one roll</button>
+</div>
+<main id="main"></main>
+
+<h2>History <button class="chip" id="clr" style="min-height:36px;padding:2px 12px;font-size:13px">Clear</button></h2>
+<ul class="hist" id="hist"></ul>
+
+<div id="res"><div class="in">
+  <div class="row"><div id="sumline" style="flex:1">Tap a button to roll.</div>
+  <button class="cp" id="copy" disabled>Copy</button></div>
+  <pre id="bd"></pre>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const S={slots:{},sheets:[],cur:localStorage.getItem('dice.cur')||'p1',mode:'',keep:false,aura:true,
+ extras:{},vers:{},macros:{},last:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('dice.ui')||'{}'),{mode:''})}catch(e){}
+const saveUI=()=>{localStorage.setItem('dice.cur',S.cur);localStorage.setItem('dice.ui',JSON.stringify({keep:S.keep,aura:S.aura,extras:S.extras,vers:S.vers}))};
+const api=async(p,body)=>{
+  const r=await fetch(p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok&&!j.error)j.error='Request failed ('+r.status+')';
+  return j;
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sg=n=>n==null?'?':(n>=0?'+'+n:''+n);
+
+async function init(){
+  const st=await api('/api/state');
+  S.slots=st.slots;S.sheets=st.sheets;S.ids=st.slot_ids;
+  if(!S.ids.includes(S.cur))S.cur=S.ids[0];
+  await Promise.all(S.ids.map(loadMacros));
+  renderTop();renderMain();loadHist();
+}
+async function loadMacros(id){S.macros[id]=await api('/api/macros/'+S.slots[id].sheet)}
+
+function renderTop(){
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  $('#aura').classList.toggle('on',S.aura);$('#aura').textContent='Party save bonus: '+(S.aura?'on':'off');
+  $('#keep').classList.toggle('on',S.keep);$('#keep').textContent=S.keep?'Adv/Dis: stays on':'Adv/Dis: one roll';
+  $('#tabs').innerHTML=S.ids.map(id=>`<button data-s="${id}" class="${id===S.cur?'on':''}">${esc(S.slots[id].name)}<small>${id}</small></button>`).join('');
+}
+function renderMain(){
+  const id=S.cur,m=S.macros[id],sl=S.slots[id];
+  if(!m||m.error){$('#main').innerHTML='<p class="info">Sheet problem: '+esc((m&&m.error)||'unknown')+'</p>';return}
+  const ex=S.extras[id]||(S.extras[id]={});
+  const opts=S.sheets.map(s=>`<option value="${esc(s.id)}" ${s.id===sl.sheet?'selected':''}>${esc(s.name)}${s.class?' — '+esc(s.class):''}</option>`).join('');
+  const attacks=m.attacks.map(a=>`<button class="btn atk" data-a="${a.index}" ${a.disabled?'disabled':''}><b>${esc(a.name)}</b><span>${esc(a.sub)}${a.damage?' · '+esc(a.damage):''}</span></button>`).join('');
+  const chips=m.extras.map(e=>`<button class="chip ${ex[e.id]?'on':''}" data-x="${esc(e.id)}">${esc(e.name)}${e.dice?' '+esc(e.dice):''}${e.flat?' '+sg(e.flat):''}</button>`).join('')
+    +(m.has_versatile?`<button class="chip ${S.vers[id]?'on':''}" data-v="1">Two-handed</button>`:'');
+  const auraOn=S.aura&&m.aura;
+  const saves=m.saves.map(s=>`<button class="btn sv" data-sv="${s.ability}" ${s.disabled?'disabled':''}><b>${s.ability.toUpperCase()}</b><span>${s.bonus==null?'TODO':sg(s.bonus+(auraOn?m.aura:0))}${s.proficient?' ●':''}</span></button>`).join('');
+  const abil=m.checks.filter(c=>c.group==='ability'),sk=m.checks.filter(c=>c.group==='skill');
+  const ck=c=>`<button class="btn skill ${c.proficient?'prof':''}" data-ck="${esc(c.key)}"><b>${esc(c.name)}</b><span>${sg(c.bonus)}${c.proficient?' ●':''}</span></button>`;
+  $('#main').innerHTML=`
+  <div class="info">${esc(m.character)}${m.class?' · '+esc(m.class):''}${m.ac!=null?' · AC '+m.ac:''}${m.hp!=null?' · HP '+m.hp:''}</div>
+  <details class="edit" style="margin-top:8px"><summary class="card sum"><b>Edit ${id.toUpperCase()}</b><span class="t">name · sheet</span></summary>
+    <div class="card" style="margin-top:6px">
+      <label>Display name</label><input id="nm" maxlength="24" value="${esc(sl.name)}" autocomplete="off">
+      <label>Sheet</label><select id="sh">${opts}</select>
+      <div class="row" style="margin-top:10px"><button class="cp" id="saveSlot" style="flex:1">Save</button></div>
+    </div></details>
+  <h2>Attacks</h2>
+  ${chips?`<div class="row" style="flex-wrap:wrap;margin-bottom:8px">${chips}</div>`:''}
+  <div class="grid">${attacks}</div>
+  <h2>Saves ${auraOn?'<span class="t">incl. party bonus '+sg(m.aura)+'</span>':''}</h2>
+  <div class="grid3">${saves}</div>
+  <details style="margin-top:6px"><summary class="sum"><h2 style="margin:12px 2px 8px">Checks</h2><span class="t">tap to open</span></summary>
+    <div class="grid3">${abil.map(ck).join('')}</div>
+    <div class="grid" style="margin-top:8px">${sk.map(ck).join('')}</div>
+  </details>`;
+}
+function show(r){
+  const res=$('#res');res.className=r.ok===false?'err':(r.crit?'crit':(r.fumble?'fumble':''));
+  S.last=r.ok===false?'':r.summary;
+  $('#sumline').textContent=r.ok===false?r.error:r.summary;
+  $('#bd').textContent=r.ok===false?'':(r.lines||[]).join('\n');
+  $('#copy').disabled=!S.last;
+  fit();
+}
+function fit(){document.body.style.setProperty('--resh',$('#res').offsetHeight+'px')}
+async function roll(kind,target){
+  const id=S.cur,ex=S.extras[id]||{};
+  const r=await api('/api/roll',{slot:id,kind,target,mode:S.mode||null,
+    extras:Object.keys(ex).filter(k=>ex[k]),versatile:!!S.vers[id],aura:S.aura});
+  show(r);
+  if(!S.keep&&S.mode){S.mode='';renderTop()}
+  loadHist();
+}
+async function loadHist(){
+  const h=(await api('/api/history')).history||[];
+  $('#hist').innerHTML=h.length?h.map(x=>`<li class="${x.crit?'crit':''}"><span>${esc(x.summary)} <i class="t">${x.time}</i></span><button data-c="${x.id}">Copy</button></li>`).join(''):'<li><span class="t">No rolls yet.</span></li>';
+  S.hist=h;
+}
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+    try{document.execCommand('copy')}catch(_){}t.remove();
+  }
+  if(btn){const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,900)}
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.closest('#modeSeg')){S.mode=b.dataset.m;renderTop();return}
+  if(b.id==='aura'){S.aura=!S.aura;saveUI();renderTop();renderMain();return}
+  if(b.id==='keep'){S.keep=!S.keep;saveUI();renderTop();return}
+  if(b.id==='copy'){copy(S.last,b);return}
+  if(b.id==='clr'){await api('/api/history/clear',{});loadHist();return}
+  if(b.dataset.c){const h=(S.hist||[]).find(x=>String(x.id)===b.dataset.c);if(h)copy(h.summary,b);return}
+  if(b.dataset.s){S.cur=b.dataset.s;saveUI();renderTop();renderMain();return}
+  if(b.id==='saveSlot'){
+    const r=await api('/api/slot',{slot:S.cur,name:$('#nm').value,sheet:$('#sh').value});
+    if(r.ok){S.slots[S.cur]=r.slot;await loadMacros(S.cur);renderTop();renderMain()}else show(r);return}
+  if(b.dataset.x){const ex=S.extras[S.cur]||(S.extras[S.cur]={});ex[b.dataset.x]=!ex[b.dataset.x];saveUI();renderMain();return}
+  if(b.dataset.v){S.vers[S.cur]=!S.vers[S.cur];saveUI();renderMain();return}
+  if(b.dataset.a!==undefined){roll('attack',+b.dataset.a);return}
+  if(b.dataset.sv){roll('save',b.dataset.sv);return}
+  if(b.dataset.ck){roll('check',b.dataset.ck);return}
+});
+window.addEventListener('resize',fit);
+init().then(fit);
+</script>
+</body>
+</html>

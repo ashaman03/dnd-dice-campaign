@@ -1,0 +1,188 @@
+# Cassian Reed — Rogue 5 (Thief)
+# Fictional sample character for the public demo. Numbers follow D&D 5e (2014).
+
+name = "Cassian Reed"
+aliases = ["cassian", "cass"]
+class = "Rogue 5 (Thief)"
+level = 5
+proficiency_bonus = 3
+ac = 16
+ac_notes = "Studded leather 12 plus Dexterity +4."
+hp_max = 38
+initiative = 4
+source = "Rollslip sample party (fictional demo)"
+
+party_save_bonus = 0
+
+[abilities.str]
+score = 10
+mod = 0
+[abilities.dex]
+score = 18
+mod = 4
+[abilities.con]
+score = 14
+mod = 2
+[abilities.int]
+score = 13
+mod = 1
+[abilities.wis]
+score = 12
+mod = 1
+[abilities.cha]
+score = 14
+mod = 2
+
+[saving_throws]
+item_bonus = 0
+
+[saving_throws.str]
+bonus = 0
+proficient = false
+[saving_throws.dex]
+bonus = 7
+proficient = true
+[saving_throws.con]
+bonus = 2
+proficient = false
+[saving_throws.int]
+bonus = 4
+proficient = true
+[saving_throws.wis]
+bonus = 1
+proficient = false
+[saving_throws.cha]
+bonus = 2
+proficient = false
+
+[skills.athletics]
+bonus = 0
+proficient = false
+ability = "str"
+[skills.acrobatics]
+bonus = 7
+proficient = true
+ability = "dex"
+[skills.sleight_of_hand]
+bonus = 7
+proficient = true
+ability = "dex"
+[skills.stealth]
+bonus = 10
+proficient = true
+expertise = true
+ability = "dex"
+[skills.arcana]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.history]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.investigation]
+bonus = 4
+proficient = true
+ability = "int"
+[skills.nature]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.religion]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.animal_handling]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.insight]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.medicine]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.perception]
+bonus = 7
+proficient = true
+expertise = true
+ability = "wis"
+[skills.survival]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.deception]
+bonus = 5
+proficient = true
+ability = "cha"
+[skills.intimidation]
+bonus = 2
+proficient = false
+ability = "cha"
+[skills.performance]
+bonus = 2
+proficient = false
+ability = "cha"
+[skills.persuasion]
+bonus = 2
+proficient = false
+ability = "cha"
+
+[[weapons]]
+name = "Rapier"
+aliases = ["sword"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "1d8"
+damage_modifier = 4
+damage_type = "piercing"
+range = "melee"
+notes = "Finesse. Add Sneak Attack with --extra sneak when the attack qualifies. Those dice double on a crit."
+
+  [[weapons.extras]]
+  name = "Sneak Attack"
+  id = "sneak"
+  dice = "3d6"
+  damage_type = "piercing"
+  when = "optional"
+  notes = "3d6 at 5th level. Use when you have advantage, or an unoccupied ally is within 5 feet of the target and you don't have disadvantage."
+
+[[weapons]]
+name = "Shortbow"
+aliases = ["bow"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "1d6"
+damage_modifier = 4
+damage_type = "piercing"
+range = "80/320"
+qty = 20
+notes = "Ammunition, range 80/320. Sneak Attack can apply (--extra sneak)."
+
+  [[weapons.extras]]
+  name = "Sneak Attack"
+  id = "sneak"
+  dice = "3d6"
+  damage_type = "piercing"
+  when = "optional"
+
+[[weapons]]
+name = "Dagger"
+aliases = ["knife"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "1d4"
+damage_modifier = 4
+damage_type = "piercing"
+range = "melee or 20/60"
+qty = 2
+notes = "Finesse, light, thrown (range 20/60). Sneak Attack can apply (--extra sneak)."
+
+  [[weapons.extras]]
+  name = "Sneak Attack"
+  id = "sneak"
+  dice = "3d6"
+  damage_type = "piercing"
+  when = "optional"

@@ -1,0 +1,158 @@
+# Bram Calder — Fighter 5 (Champion)
+# Fictional sample character for the public demo. Numbers follow D&D 5e (2014).
+
+name = "Bram Calder"
+aliases = ["bram"]
+class = "Fighter 5 (Champion)"
+level = 5
+proficiency_bonus = 3
+ac = 16
+ac_notes = "Chain mail 16. Both hands are on a weapon, so there is no shield."
+hp_max = 49
+initiative = 1
+fighting_style = "Great Weapon Fighting"
+source = "Rollslip sample party (fictional demo)"
+
+# Optional bonus added to all saves (for example a paladin aura). Default is 0.
+party_save_bonus = 0
+
+[abilities.str]
+score = 18
+mod = 4
+[abilities.dex]
+score = 12
+mod = 1
+[abilities.con]
+score = 16
+mod = 3
+[abilities.int]
+score = 8
+mod = -1
+[abilities.wis]
+score = 13
+mod = 1
+[abilities.cha]
+score = 10
+mod = 0
+
+[saving_throws]
+item_bonus = 0
+
+[saving_throws.str]
+bonus = 7
+proficient = true
+[saving_throws.dex]
+bonus = 1
+proficient = false
+[saving_throws.con]
+bonus = 6
+proficient = true
+[saving_throws.int]
+bonus = -1
+proficient = false
+[saving_throws.wis]
+bonus = 1
+proficient = false
+[saving_throws.cha]
+bonus = 0
+proficient = false
+
+[skills.athletics]
+bonus = 7
+proficient = true
+ability = "str"
+[skills.acrobatics]
+bonus = 1
+proficient = false
+ability = "dex"
+[skills.sleight_of_hand]
+bonus = 1
+proficient = false
+ability = "dex"
+[skills.stealth]
+bonus = 1
+proficient = false
+ability = "dex"
+[skills.arcana]
+bonus = -1
+proficient = false
+ability = "int"
+[skills.history]
+bonus = -1
+proficient = false
+ability = "int"
+[skills.investigation]
+bonus = -1
+proficient = false
+ability = "int"
+[skills.nature]
+bonus = -1
+proficient = false
+ability = "int"
+[skills.religion]
+bonus = -1
+proficient = false
+ability = "int"
+[skills.animal_handling]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.insight]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.medicine]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.perception]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.survival]
+bonus = 1
+proficient = false
+ability = "wis"
+[skills.deception]
+bonus = 0
+proficient = false
+ability = "cha"
+[skills.intimidation]
+bonus = 3
+proficient = true
+ability = "cha"
+[skills.performance]
+bonus = 0
+proficient = false
+ability = "cha"
+[skills.persuasion]
+bonus = 0
+proficient = false
+ability = "cha"
+
+[[weapons]]
+name = "Greatsword"
+aliases = ["great sword", "sword"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "2d6"
+damage_modifier = 4
+damage_type = "slashing"
+range = "melee"
+gwf = true
+crit_range = 19
+notes = "Heavy, two-handed. Great Weapon Fighting rerolls 1s and 2s on the weapon dice. Champion Improved Critical: weapon attacks crit on 19-20."
+
+[[weapons]]
+name = "Handaxe"
+aliases = ["axe", "hand axe"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "1d6"
+damage_modifier = 4
+damage_type = "slashing"
+range = "20/60"
+qty = 2
+gwf = false
+crit_range = 19
+notes = "Light, thrown (range 20/60). Improved Critical still applies (19-20). Great Weapon Fighting does not apply to a thrown handaxe."

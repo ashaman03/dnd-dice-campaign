@@ -1,0 +1,180 @@
+# Nessa Quill — Cleric 5 (Life Domain)
+# Fictional sample character for the public demo. Numbers follow D&D 5e (2014).
+
+name = "Nessa Quill"
+aliases = ["nessa"]
+class = "Cleric 5 (Life Domain)"
+level = 5
+proficiency_bonus = 3
+ac = 19
+ac_notes = "Chain mail 16, shield +2, Ring of Protection +1."
+hp_max = 38
+initiative = 0
+spell_attack_bonus = 7
+spell_save_dc = 15
+spellcasting_ability = "wis"
+source = "Rollslip sample party (fictional demo)"
+
+party_save_bonus = 0
+
+[abilities.str]
+score = 14
+mod = 2
+[abilities.dex]
+score = 10
+mod = 0
+[abilities.con]
+score = 14
+mod = 2
+[abilities.int]
+score = 12
+mod = 1
+[abilities.wis]
+score = 18
+mod = 4
+[abilities.cha]
+score = 13
+mod = 1
+
+# Save bonuses include Ring of Protection +1.
+[saving_throws]
+item_bonus = 1
+item_notes = "Ring of Protection +1"
+
+[saving_throws.str]
+bonus = 3
+proficient = false
+[saving_throws.dex]
+bonus = 1
+proficient = false
+[saving_throws.con]
+bonus = 3
+proficient = false
+[saving_throws.int]
+bonus = 2
+proficient = false
+[saving_throws.wis]
+bonus = 8
+proficient = true
+[saving_throws.cha]
+bonus = 5
+proficient = true
+
+[skills.athletics]
+bonus = 2
+proficient = false
+ability = "str"
+[skills.acrobatics]
+bonus = 0
+proficient = false
+ability = "dex"
+[skills.sleight_of_hand]
+bonus = 0
+proficient = false
+ability = "dex"
+[skills.stealth]
+bonus = 0
+proficient = false
+ability = "dex"
+[skills.arcana]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.history]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.investigation]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.nature]
+bonus = 1
+proficient = false
+ability = "int"
+[skills.religion]
+bonus = 4
+proficient = true
+ability = "int"
+[skills.animal_handling]
+bonus = 4
+proficient = false
+ability = "wis"
+[skills.insight]
+bonus = 7
+proficient = true
+ability = "wis"
+[skills.medicine]
+bonus = 7
+proficient = true
+ability = "wis"
+[skills.perception]
+bonus = 4
+proficient = false
+ability = "wis"
+[skills.survival]
+bonus = 4
+proficient = false
+ability = "wis"
+[skills.deception]
+bonus = 1
+proficient = false
+ability = "cha"
+[skills.intimidation]
+bonus = 1
+proficient = false
+ability = "cha"
+[skills.performance]
+bonus = 1
+proficient = false
+ability = "cha"
+[skills.persuasion]
+bonus = 1
+proficient = false
+ability = "cha"
+
+[[weapons]]
+name = "Warhammer"
+aliases = ["hammer", "war hammer"]
+kind = "attack"
+attack_bonus = 5
+damage_dice = "1d8"
+damage_modifier = 2
+damage_type = "bludgeoning"
+versatile = "1d10"
+range = "melee"
+notes = "Versatile (1d10). Used one-handed with a shield by default; pass --versatile if two-handed."
+
+[[weapons]]
+name = "Guiding Bolt"
+aliases = ["guiding bolt", "bolt"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "4d6"
+damage_modifier = 0
+damage_type = "radiant"
+range = "120 ft"
+notes = "1st-level spell. The next attack against the target has advantage (not applied here)."
+
+[[weapons]]
+name = "Spiritual Weapon"
+aliases = ["spiritual weapon", "spirit weapon"]
+kind = "attack"
+attack_bonus = 7
+damage_dice = "1d8"
+damage_modifier = 4
+damage_type = "force"
+range = "60 ft"
+notes = "2nd-level spell, bonus action. Damage is 1d8 + Wisdom modifier."
+
+[[weapons]]
+name = "Sacred Flame"
+aliases = ["sacred flame", "flame"]
+kind = "save"
+save_ability = "dex"
+save_dc = 15
+damage_dice = "2d8"
+damage_modifier = 0
+damage_type = "radiant"
+range = "60 ft"
+notes = "Cantrip. The target makes a Dexterity save against DC 15."

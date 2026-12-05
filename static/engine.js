@@ -732,7 +732,8 @@
   }
 
   async function load() {
-    const res = await fetch("/party.json", { cache: "no-store" });
+    const base = (typeof document !== "undefined" && document.baseURI) ? document.baseURI : "http://local/";
+    const res = await fetch(new URL("party.json", base), { cache: "no-store" });
     if (!res.ok) throw new Error("Could not load the sample party.");
     return useParty(await res.json(), true);
   }
