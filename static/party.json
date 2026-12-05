@@ -1,0 +1,307 @@
+{
+  "title": "Rollslip sample party",
+  "ruleset": "D&D 5e (2014)",
+  "today": "Day 12",
+  "location": "The Gilded Lantern, outside Brindlemark",
+  "session": 2,
+  "gold": 86,
+  "blurb": "Four fictional adventurers. This party exists only for the demo. Nothing here is from a real table.",
+  "formation": {
+    "mode": "box",
+    "front": ["Bram Calder", "Nessa Quill"],
+    "rear": ["Cassian Reed", "Ivo Thorn"]
+  },
+  "party": [
+    {
+      "name": "Bram Calder",
+      "short": "Bram",
+      "class_name": "Fighter",
+      "subclass": "Champion",
+      "level": 5,
+      "hp_max": 49,
+      "ac": 16,
+      "ac_breakdown": "Chain mail 16. Both hands are on a weapon, so there is no shield.",
+      "color": "#8eb7ff",
+      "abilities": {"str": 18, "dex": 12, "con": 16, "int": 8, "wis": 13, "cha": 10},
+      "saving_throws": ["str", "con"],
+      "skills": {"athletics": "proficient", "intimidation": "proficient"},
+      "save_bonus": 0,
+      "crit_on": 19,
+      "features": [
+        "Great Weapon Fighting: reroll a 1 or 2 on melee weapon damage dice once, then keep the new roll.",
+        "Improved Critical: a 19 or 20 on a weapon attack is a critical hit if the attack hits.",
+        "Extra Attack and Action Surge are not extra buttons. Tap the attack once per swing."
+      ],
+      "weapons": [
+        {
+          "id": "greatsword",
+          "name": "Greatsword",
+          "dice": "2d6",
+          "dtype": "slashing",
+          "ability": "str",
+          "props": "heavy, two-handed",
+          "gwf": true
+        },
+        {
+          "id": "handaxe",
+          "name": "Handaxe",
+          "dice": "1d6",
+          "dtype": "slashing",
+          "ability": "str",
+          "qty": 2,
+          "props": "light, thrown (20/60)"
+        }
+      ],
+      "spells": [
+        {
+          "id": "second-wind",
+          "name": "Second Wind",
+          "roll": "heal",
+          "dice": "1d10",
+          "dtype": "healing",
+          "dmg_mode": "flat",
+          "flat_bonus": 5,
+          "props": "bonus action, once per short rest (not tracked)",
+          "note": "1d10 plus fighter level. The demo does not mark it expended."
+        }
+      ]
+    },
+    {
+      "name": "Nessa Quill",
+      "short": "Nessa",
+      "class_name": "Cleric",
+      "subclass": "Life",
+      "level": 5,
+      "hp_max": 38,
+      "ac": 19,
+      "ac_breakdown": "Chain mail 16, shield +2, Ring of Protection +1.",
+      "color": "#e2b657",
+      "abilities": {"str": 14, "dex": 10, "con": 14, "int": 12, "wis": 18, "cha": 13},
+      "saving_throws": ["wis", "cha"],
+      "skills": {"insight": "proficient", "medicine": "proficient", "religion": "proficient"},
+      "save_bonus": 1,
+      "save_bonus_from": "Ring of Protection",
+      "spellcasting": "wis",
+      "slots": "1st ×4, 2nd ×3, 3rd ×2",
+      "features": [
+        "Disciple of Life: a healing spell of 1st level or higher restores 2 extra hit points plus the spell's level.",
+        "Ring of Protection: +1 AC and +1 on saving throws. Both are already in the numbers.",
+        "Spell slots are shown and not counted down."
+      ],
+      "weapons": [
+        {
+          "id": "warhammer",
+          "name": "Warhammer",
+          "dice": "1d8",
+          "versatile": "1d10",
+          "dtype": "bludgeoning",
+          "ability": "str",
+          "props": "versatile (1d10)"
+        }
+      ],
+      "spells": [
+        {
+          "id": "sacred-flame",
+          "name": "Sacred Flame",
+          "roll": "damage",
+          "dice": "2d8",
+          "dtype": "radiant",
+          "dmg_mode": "flat",
+          "flat_bonus": 0,
+          "save": "Dexterity",
+          "props": "cantrip"
+        },
+        {
+          "id": "guiding-bolt",
+          "name": "Guiding Bolt",
+          "roll": "attack",
+          "attack_mode": "spell",
+          "dice": "4d6",
+          "dtype": "radiant",
+          "dmg_mode": "flat",
+          "flat_bonus": 0,
+          "props": "1st-level"
+        },
+        {
+          "id": "cure-wounds",
+          "name": "Cure Wounds",
+          "roll": "heal",
+          "dice": "1d8",
+          "dtype": "healing",
+          "dmg_mode": "spell",
+          "extra_bonus": 3,
+          "props": "1st-level",
+          "note": "Wisdom modifier, plus 2 + the spell's level from Disciple of Life."
+        },
+        {
+          "id": "spiritual-weapon",
+          "name": "Spiritual Weapon",
+          "roll": "attack",
+          "attack_mode": "spell",
+          "dice": "1d8",
+          "dtype": "force",
+          "dmg_mode": "spell",
+          "props": "2nd-level, bonus action"
+        }
+      ]
+    },
+    {
+      "name": "Cassian Reed",
+      "short": "Cassian",
+      "class_name": "Rogue",
+      "subclass": "Thief",
+      "level": 5,
+      "hp_max": 38,
+      "ac": 16,
+      "ac_breakdown": "Studded leather 12 plus Dexterity +4.",
+      "color": "#7dca84",
+      "abilities": {"str": 10, "dex": 18, "con": 14, "int": 13, "wis": 12, "cha": 14},
+      "saving_throws": ["dex", "int"],
+      "skills": {
+        "acrobatics": "proficient",
+        "sleight of hand": "proficient",
+        "stealth": "expertise",
+        "investigation": "proficient",
+        "perception": "expertise",
+        "deception": "proficient"
+      },
+      "save_bonus": 0,
+      "sneak_dice": "3d6",
+      "reaction": {
+        "id": "uncanny-dodge",
+        "text": "REACT: Cassian Reed can use Uncanny Dodge to halve the damage from an attack he can see. Confirm to apply the number you typed, or cancel and enter half if he dodges."
+      },
+      "features": [
+        "Sneak Attack 3d6. Tick it when the attack qualifies. The dice double on a critical hit.",
+        "Uncanny Dodge: when he takes damage, the app asks before changing hit points.",
+        "Cunning Action is not a button. It is a bonus action to Dash, Disengage, or Hide."
+      ],
+      "weapons": [
+        {
+          "id": "rapier",
+          "name": "Rapier",
+          "dice": "1d8",
+          "dtype": "piercing",
+          "ability": "finesse",
+          "props": "finesse",
+          "sneak": true
+        },
+        {
+          "id": "shortbow",
+          "name": "Shortbow",
+          "dice": "1d6",
+          "dtype": "piercing",
+          "ability": "dex",
+          "qty": 20,
+          "props": "ammo, range 80/320",
+          "sneak": true
+        },
+        {
+          "id": "dagger",
+          "name": "Dagger",
+          "dice": "1d4",
+          "dtype": "piercing",
+          "ability": "finesse",
+          "qty": 2,
+          "props": "finesse, light, thrown (20/60)",
+          "sneak": true
+        }
+      ],
+      "spells": []
+    },
+    {
+      "name": "Ivo Thorn",
+      "short": "Ivo",
+      "class_name": "Wizard",
+      "subclass": "Evocation",
+      "level": 5,
+      "hp_max": 32,
+      "ac": 15,
+      "ac_breakdown": "Mage armor 13 plus Dexterity +2. Without it, AC would be 12.",
+      "color": "#c49bff",
+      "abilities": {"str": 8, "dex": 14, "con": 14, "int": 18, "wis": 12, "cha": 10},
+      "saving_throws": ["int", "wis"],
+      "skills": {
+        "arcana": "proficient",
+        "history": "proficient",
+        "investigation": "proficient",
+        "insight": "proficient"
+      },
+      "save_bonus": 0,
+      "spellcasting": "int",
+      "slots": "1st ×4, 2nd ×3, 3rd ×2",
+      "features": [
+        "Sculpt Spells lets allies of an evocation spell he casts succeed on the save, for half or no damage. The app does not apply that for you.",
+        "Mage armor is already included in AC.",
+        "Spell slots are shown and not counted down."
+      ],
+      "weapons": [
+        {
+          "id": "dagger",
+          "name": "Dagger",
+          "dice": "1d4",
+          "dtype": "piercing",
+          "ability": "finesse",
+          "props": "finesse, light, thrown (20/60)"
+        }
+      ],
+      "spells": [
+        {
+          "id": "fire-bolt",
+          "name": "Fire Bolt",
+          "roll": "attack",
+          "attack_mode": "spell",
+          "dice": "2d10",
+          "dtype": "fire",
+          "dmg_mode": "flat",
+          "flat_bonus": 0,
+          "props": "cantrip"
+        },
+        {
+          "id": "ray-of-frost",
+          "name": "Ray of Frost",
+          "roll": "attack",
+          "attack_mode": "spell",
+          "dice": "2d8",
+          "dtype": "cold",
+          "dmg_mode": "flat",
+          "flat_bonus": 0,
+          "props": "cantrip, the target's speed drops by 10 feet on a hit"
+        },
+        {
+          "id": "magic-missile",
+          "name": "Magic Missile",
+          "roll": "auto",
+          "dice": "3d4",
+          "dtype": "force",
+          "dmg_mode": "flat",
+          "flat_bonus": 3,
+          "props": "1st-level, hits automatically",
+          "note": "Three darts, 1d4+1 each, rolled together as 3d4+3."
+        },
+        {
+          "id": "burning-hands",
+          "name": "Burning Hands",
+          "roll": "damage",
+          "dice": "3d6",
+          "dtype": "fire",
+          "dmg_mode": "flat",
+          "flat_bonus": 0,
+          "save": "Dexterity",
+          "props": "1st-level"
+        },
+        {
+          "id": "shatter",
+          "name": "Shatter",
+          "roll": "damage",
+          "dice": "3d8",
+          "dtype": "thunder",
+          "dmg_mode": "flat",
+          "flat_bonus": 0,
+          "save": "Constitution",
+          "props": "2nd-level"
+        }
+      ]
+    }
+  ]
+}

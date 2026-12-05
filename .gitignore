@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.Python
+sample-campaign/state.json
+sample-campaign/rolllog.jsonl
