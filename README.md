@@ -70,3 +70,7 @@ python3 -m unittest discover -s gui/tests -v
 ```
 
 One tap is one attack. Spell slots on the phone companion are shown and not counted down. Dungeons & Dragons is a trademark of Wizards of the Coast. This is an unofficial demo, in original wording, and it is not published by Wizards.
+
+## Related: Campaign Builder
+
+[Campaign Builder for D&D 5e](https://github.com/ashaman03/campaign-builder-dnd5e) is a companion project: a package of plain Python scripts and rule files that turns one bot into a campaign builder. It interviews the player, writes sealed story cards, and creates one fresh dungeon master bot per card with the party state carried forward. It is an unofficial fan tool, not affiliated with Wizards of the Coast.
